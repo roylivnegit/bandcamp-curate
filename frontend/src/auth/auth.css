@@ -25,6 +25,10 @@
   color: var(--muted);
 }
 
+.authbrand .brandmark {
+  box-shadow: 0 6px 20px -6px rgba(94, 234, 212, 0.6);
+}
+
 .authtitle {
   margin: 0;
   font-size: var(--fs-xl);

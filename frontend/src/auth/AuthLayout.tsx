@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { BrandMark } from '../components/BrandMark'
 import { APP_NAME } from '../config'
 import './auth.css'
 
@@ -19,6 +20,7 @@ export function AuthLayout({
     <div className="authpage">
       <div className="authbox">
         <div className="authbrand">
+          <BrandMark size={30} />
           <span className="authbrand-name">{APP_NAME}</span>
         </div>
         <h1 className="authtitle">{title}</h1>

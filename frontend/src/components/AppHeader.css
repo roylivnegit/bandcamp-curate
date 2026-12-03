@@ -5,10 +5,22 @@
    colour above every page. */
 .apphead {
   border-bottom: 1px solid var(--line-strong);
+  /* Was `rgba(31, 38, 55, 0.92)` under a flat teal wash — at 92% opaque the
+     blur behind it had almost nothing to blur, so the bar read as a slab of
+     grey-teal rather than as glass over the page. Dropping to 72% and letting
+     `--glass` (blur *and* saturate) do the work means the mesh gradient
+     actually shows through and keeps its colour. The hairline at the bottom
+     of the inset pair is the shadow the bar casts on the content scrolling
+     under it; the one at the top is the light on its own edge. */
   background:
-    linear-gradient(rgba(94, 234, 212, 0.1), rgba(94, 234, 212, 0.04)),
-    rgba(31, 38, 55, 0.92);
-  backdrop-filter: blur(10px);
+    linear-gradient(rgba(94, 234, 212, 0.06), rgba(196, 181, 253, 0.03)),
+    rgba(20, 24, 35, 0.72);
+  backdrop-filter: var(--glass);
+  -webkit-backdrop-filter: var(--glass);
+  box-shadow:
+    var(--ring-top),
+    0 1px 0 rgba(0, 0, 0, 0.4),
+    0 10px 30px -22px rgba(0, 0, 0, 0.9);
   position: sticky;
   top: 0;
   z-index: 40;
@@ -29,9 +41,27 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: var(--s-3);
+  gap: 10px;
   text-decoration: none;
   min-width: 0;
+}
+
+/* The mark is a filled tile on a dark bar, so it needs its own small shadow
+   or it looks pasted on — the same reasoning as the primary button. */
+.brandmark {
+  flex: none;
+  border-radius: 9px;
+  box-shadow: 0 3px 10px -4px rgba(94, 234, 212, 0.55);
+}
+
+.brand:hover .brandmark {
+  box-shadow: 0 4px 14px -4px rgba(94, 234, 212, 0.75);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brandmark {
+    transition: box-shadow 0.15s ease;
+  }
 }
 
 .brand-name {
@@ -40,6 +70,9 @@
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--text);
+  /* The mark now carries the brand colour, so the wordmark stops competing
+     with it — a hair dimmer than body text, full strength on hover. */
+  opacity: 0.9;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -75,4 +108,8 @@
   .brand-name {
     font-size: var(--fs-sm);
   }
+}
+
+.brand:hover .brand-name {
+  opacity: 1;
 }
