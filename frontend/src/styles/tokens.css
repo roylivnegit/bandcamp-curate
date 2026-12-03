@@ -74,14 +74,62 @@
   --s-10: 40px;
   --s-12: 48px;
 
-  /* ── shape & depth ────────────────────────────────────────────────────── */
-  --r-sm: 8px;
-  --r-md: 11px;
-  --r-lg: 15px;
-  --r-xl: 18px;
+  /* ── brand gradient ───────────────────────────────────────────────────── */
+
+  /* The two brand hues the palette already had, as one ramp. Used by the mark
+   * in the header, the accent edge on a feed card, and the primary button, so
+   * those three read as the same object family instead of three teal things.
+   * Interpolating teal -> violet straight through sRGB dips into a grey-blue
+   * midpoint; the explicit middle stop keeps the ramp saturated across it. */
+  --grad-brand: linear-gradient(135deg, #5eead4 0%, #5bd9e8 45%, #c4b5fd 100%);
+  --grad-accent: linear-gradient(180deg, #7df3e0 0%, var(--accent) 45%, var(--accent-deep) 100%);
+
+  /* ── shape ────────────────────────────────────────────────────────────── */
+
+  /* Each step ~2-3px larger than before. A dark UI reads its corners mostly
+   * off the 1px border, so the old 8/11/15 looked tighter in practice than
+   * the numbers suggest; this is the same scale, one notch softer. */
+  --r-sm: 10px;
+  --r-md: 13px;
+  --r-lg: 18px;
+  --r-xl: 24px;
   --r-pill: 999px;
-  --shadow-card: 0 16px 34px -22px rgba(0, 0, 0, 0.7);
-  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  /* ── depth ────────────────────────────────────────────────────────────── */
+
+  /* Dark surfaces need *two* cues to read as material, not as a flat shape
+   * with an outline: a shadow underneath, and a 1px light line along the top
+   * edge standing in for the sky reflecting off it. The shadow alone is what
+   * made every panel here look pasted on — there is not much contrast to cast
+   * a shadow against at #0a0c11, so the shadow did almost no work on its own.
+   *
+   * Each level is two layers: a wide, soft ambient shadow plus a tight
+   * contact shadow. One large blur alone reads as fog; the tight layer is
+   * what tells the eye the element is *resting on* something. */
+  --ring-top: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  --ring-top-strong: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 2px 6px -1px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 24px -12px rgba(0, 0, 0, 0.75), 0 2px 6px -3px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 28px 60px -28px rgba(0, 0, 0, 0.85), 0 8px 20px -12px rgba(0, 0, 0, 0.6);
+
+  /* Kept under their old names: base.css, Dropdown.css, ToastStack.css and
+   * CommandPalette.css all reference these, and a card's hover shadow and a
+   * dropdown's pop shadow are now just two levels of the one scale. */
+  --shadow-card: var(--shadow-md);
+  --shadow-pop: var(--shadow-lg);
+
+  /* Accent-tinted glow for the primary button and the focus ring. A coloured
+   * shadow, not a white one — on a near-black ground a neutral shadow under a
+   * bright mint button is invisible, so the button looked like a sticker. */
+  --glow-accent: 0 6px 18px -6px rgba(45, 212, 191, 0.45);
+  --glow-accent-strong: 0 10px 26px -8px rgba(45, 212, 191, 0.6);
+
+  /* Frosted chrome (header, filter bar, palette). `saturate` is the half that
+   * matters: blur alone turns the colour behind the bar to grey mud, which is
+   * exactly how the old header read. */
+  --glass: blur(22px) saturate(170%);
 
   /* Hover lift: a translucent white layered OVER an element's own
      background, so one value brightens every surface tier equally. */

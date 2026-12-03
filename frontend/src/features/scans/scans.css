@@ -34,10 +34,13 @@
   align-items: flex-start;
   overflow: hidden;
   text-decoration: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 40%), var(--surface);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 42%), var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
-  padding: var(--s-4) var(--s-5);
+  padding: var(--s-5);
+  /* Resting depth, same reasoning as `.card` in feed.css: a list of outlines
+     on a dark page has no object in it until you hover one. */
+  box-shadow: var(--shadow-sm), var(--ring-top);
   transition:
     border-color 0.16s,
     transform 0.16s,
@@ -46,10 +49,11 @@
 
 .scan:hover {
   border-color: var(--line-strong);
-  transform: translateY(-1px);
-  box-shadow: 0 16px 36px -20px rgba(0, 0, 0, 0.75);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md), var(--ring-top-strong);
 }
 
+.scan.skeleton,
 .scan.skeleton:hover {
   transform: none;
   box-shadow: none;
@@ -78,14 +82,17 @@
   margin-top: 6px;
 }
 
-/* Severity stripe: state reads before you get to the words. */
+/* Severity stripe: state reads before you get to the words. Widened from 3px
+   to 4px — against the card's new resting shadow the old stripe stopped
+   registering as a deliberate band and started looking like a thicker patch of
+   border on one side. */
 .scan::before {
   content: '';
   position: absolute;
   left: 0;
   top: 0;
   bottom: 0;
-  width: 3px;
+  width: 4px;
   background: var(--faint);
 }
 
@@ -112,10 +119,11 @@
   border-radius: var(--r-md);
   display: grid;
   place-items: center;
-  background: var(--surface-2);
+  background: linear-gradient(180deg, var(--surface-3), var(--surface-2));
   border: 1px solid var(--line);
   font-size: 19px;
   color: var(--muted);
+  box-shadow: var(--ring-top), var(--shadow-xs);
 }
 
 .scan.done .ico {
@@ -198,13 +206,15 @@
 .newcard:hover {
   color: var(--accent);
   border-color: var(--accent);
+  background: var(--accent-wash);
+  box-shadow: var(--shadow-sm);
 }
 
 /* ── new-scan form ───────────────────────────────────────────────────────── */
 
 .newscan {
   margin-bottom: var(--s-3);
-  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.75);
+  box-shadow: var(--shadow-lg), var(--ring-top);
 }
 
 .newscan-hint {

@@ -46,6 +46,7 @@
   color: var(--muted);
   font-size: var(--fs-tiny);
   text-decoration: none;
+  box-shadow: var(--ring-top);
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -112,6 +113,9 @@
   border-radius: var(--r-md);
   background: var(--surface);
   margin-bottom: var(--s-2);
+  /* One step below `.card`: these rows are a dense list of records you already
+     own, so they should sit behind the feed's cards, not beside them. */
+  box-shadow: var(--shadow-xs), var(--ring-top);
   /* Cheaper than virtualizing a few thousand rows, and it composes with the
      memoized row. The `auto` length self-corrects after the first render. */
   content-visibility: auto;
