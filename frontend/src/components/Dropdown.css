@@ -13,6 +13,18 @@
   border-radius: var(--r-md);
   padding: var(--s-2);
   box-shadow: var(--shadow-pop);
+  /* Grows out of its trigger (top-left), never from nothing: a short, strong
+     ease-out from 97% scale + transparent. Under 200ms so it never feels
+     like waiting. */
+  transform-origin: top left;
+  animation: dd-in 180ms var(--ease-out);
+}
+
+@keyframes dd-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
 }
 
 .ddlist {

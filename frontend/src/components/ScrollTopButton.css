@@ -15,7 +15,7 @@
   color: var(--text);
   font-size: var(--fs-md);
   cursor: pointer;
-  animation: scrolltop-in 0.2s ease-out;
+  animation: scrolltop-in var(--dur-pop) var(--ease-out);
 }
 
 .scrolltop:hover {

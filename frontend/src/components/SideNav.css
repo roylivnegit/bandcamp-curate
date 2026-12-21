@@ -43,7 +43,7 @@
   height: 1.5px;
   border-radius: 2px;
   background: currentColor;
-  transition: transform 0.18s ease;
+  transition: transform var(--dur-pop) var(--ease-out);
 }
 
 /* Nudge the bars apart when open, so the control itself shows state rather
@@ -72,7 +72,7 @@
   background: var(--surface);
   border-right: 1px solid var(--line-strong);
   box-shadow: var(--shadow-pop);
-  animation: snav-in 0.16s ease-out;
+  animation: snav-in var(--dur-pop) var(--ease-out);
 }
 
 @keyframes snav-in {
@@ -153,9 +153,7 @@
 
 .snav-who-k {
   color: var(--faint);
-  font-size: var(--fs-micro);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
+  font-size: var(--fs-tiny);
 }
 
 .snav-who-v {

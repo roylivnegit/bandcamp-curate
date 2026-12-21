@@ -20,7 +20,7 @@
   padding: var(--s-3) var(--s-4);
   font-size: var(--fs-sm);
   color: var(--text);
-  animation: toast-in 0.2s ease-out;
+  animation: toast-in 240ms var(--ease-out);
 }
 
 .toast.alert {
