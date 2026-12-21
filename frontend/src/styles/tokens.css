@@ -1,13 +1,21 @@
 /* Design tokens.
  *
- * Carries forward the identity the old server-rendered UI established (deep
- * blue-black ground, teal accent, violet secondary) with two deliberate changes:
+ * Warm "record shop after hours" palette (Dec 2026 redesign). The previous
+ * identity was a blue-black ground with neon teal + violet glows; it read as a
+ * generic AI dashboard. Colour now comes from the material this app is about —
+ * cardboard crates, sleeve paper, label ink — following the taste-skill rule
+ * "take colour from material or light; avoid preset purple and neon":
  *
- *  1. Semantic status color is separate from the brand accent. The old CSS used
- *     teal for both "accent" and "scan is done", so a status change and a brand
- *     highlight were indistinguishable. Status now has its own ramp.
- *  2. A monospace face carries data — scores, counts, badges, eyebrow labels.
- *     Numbers line up and it suits a crate catalogue; prose stays in system sans.
+ *  - ground and surfaces are warm brown-blacks, not blue-blacks;
+ *  - the brand accent is a burnt label orange, the secondary a sleeve gold;
+ *  - semantic status color stays separate from the brand accent (unchanged
+ *    rule): a status change and a brand highlight must never look alike;
+ *  - a monospace face still carries data (scores, counts) so numbers line up,
+ *    but no longer carries labels — uppercase mono "eyebrows" are gone.
+ *
+ * Motion tokens follow Emil Kowalski's design-engineering guidance: strong
+ * custom ease-out for anything entering or responding, never ease-in, UI
+ * transitions kept under 300ms.
  *
  * Single-theme on purpose: this is a dim, late-night digging tool, not a
  * document that needs to read on paper. No light-mode inversion.
@@ -15,39 +23,39 @@
 
 :root {
   /* ── ground & surfaces ─────────────────────────────────────────────────── */
-  --bg: #0a0c11;
-  --surface: #141823;
-  --surface-2: #1b2130;
-  --surface-3: #232a3b;
-  --line: #262d3d;
-  --line-strong: #384357;
+  --bg: #110e0c;
+  --surface: #1b1714;
+  --surface-2: #241f1b;
+  --surface-3: #2e2823;
+  --line: #322b25;
+  --line-strong: #4a4037;
 
   /* ── text (neutrals biased toward the accent's hue, not flat grey) ─────── */
-  --text: #eceff6;
-  --muted: #99a3b5;
+  --text: #f3ede4;
+  --muted: #b5aa9c;
   /* Was #667085 (3.2:1-3.6:1 against --surface/--surface-2 — fails WCAG AA's
    * 4.5:1 for normal text, and --faint carries real text: `.via`'s seed-tag
    * provenance, `.field-hint`, form placeholders). Same hue,
    * lightened until it clears 4.5:1 on --surface-2 (the lightest background
    * it sits behind) — see contrast.test.ts. */
-  --faint: #7e889c;
+  --faint: #958a7d;
 
-  /* ── brand ────────────────────────────────────────────────────────────── */
-  --accent: #5eead4;
-  --accent-deep: #2dd4bf;
-  --accent-ink: #04241d;
-  --accent-dim: rgba(94, 234, 212, 0.32);
-  --accent-wash: rgba(94, 234, 212, 0.07);
-  --violet: #c4b5fd;
-  --violet-dim: rgba(196, 181, 253, 0.3);
+  /* ── brand: label orange + sleeve gold ────────────────────────────────────────────────────────────── */
+  --accent: #f0844a;
+  --accent-deep: #dd6a2f;
+  --accent-ink: #1f0e05;
+  --accent-dim: rgba(240, 132, 74, 0.38);
+  --accent-wash: rgba(240, 132, 74, 0.08);
+  --secondary: #e3c98f;
+  --secondary-dim: rgba(227, 201, 143, 0.32);
 
   /* ── semantic status (independent of brand accent) ────────────────────── */
-  --ok: #34d399;
-  --ok-dim: rgba(52, 211, 153, 0.35);
-  --warn: #fbbf24;
-  --warn-dim: rgba(251, 191, 36, 0.38);
-  --danger: #fb7185;
-  --danger-dim: rgba(251, 113, 133, 0.4);
+  --ok: #86cf8f;
+  --ok-dim: rgba(134, 207, 143, 0.35);
+  --warn: #f2b33d;
+  --warn-dim: rgba(242, 179, 61, 0.38);
+  --danger: #f2777a;
+  --danger-dim: rgba(242, 119, 122, 0.4);
 
   /* ── type ─────────────────────────────────────────────────────────────── */
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -75,18 +83,27 @@
   --s-12: 48px;
 
   /* ── shape & depth ────────────────────────────────────────────────────── */
-  --r-sm: 8px;
-  --r-md: 11px;
-  --r-lg: 15px;
-  --r-xl: 18px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 10px;
+  --r-xl: 12px;
   --r-pill: 999px;
-  --shadow-card: 0 16px 34px -22px rgba(0, 0, 0, 0.7);
+  --shadow-card: 0 1px 0 rgba(255, 240, 220, 0.04) inset, 0 18px 36px -24px rgba(0, 0, 0, 0.8);
   --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5);
 
   /* Hover lift: a translucent white layered OVER an element's own
      background, so one value brightens every surface tier equally. */
-  --lift: rgba(255, 255, 255, 0.055);
-  --lift-strong: rgba(255, 255, 255, 0.095);
+  --lift: rgba(255, 236, 214, 0.05);
+  --lift-strong: rgba(255, 236, 214, 0.09);
+
+  /* ── motion ───────────────────────────────────────────────────────────── */
+  /* Strong ease-out for UI responses (enter, press, hover-in). */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Strong ease-in-out for things moving while on screen. */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 140ms;
+  --dur-fast: 160ms;
+  --dur-pop: 200ms;
 
   /* The content column. Deliberately not a prose reading measure: every page
      here is a dense data view (a toolbar plus a card list), not paragraphs, so

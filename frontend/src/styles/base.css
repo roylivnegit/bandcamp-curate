@@ -33,14 +33,11 @@ body {
   position: relative;
 }
 
-/* A slow-drifting field of soft accent washes behind everything. The old
- * version anchored two gradients to the top corners only — fine on a short
- * viewport, but most of a wide monitor or a long scrolled page (the scans
- * list, a deep feed) sat past where they fade out, reading as flat black.
- * `inset: -10%` plus `scale()` in the animation gives the transform room to
- * move without ever revealing a hard edge. `prefers-reduced-motion` already
- * zeroes every animation duration globally (below), so this freezes on its
- * own without an extra override. */
+/* A quiet, static warm vignette — the light of one lamp over the crates.
+ * Replaces the old drifting teal/violet glow field: constant decorative motion
+ * on a page people stare at for an hour is noise, and neon washes were the
+ * most "generic AI dashboard" thing about the app. `inset: -10%` keeps the
+ * gradients' soft edges off-screen on wide monitors and long pages. */
 body::before {
   content: '';
   position: fixed;
@@ -48,24 +45,15 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(1300px 900px at 12% 15%, rgba(94, 234, 212, 0.22), transparent 62%),
-    radial-gradient(1200px 850px at 88% 12%, rgba(196, 181, 253, 0.19), transparent 62%),
-    radial-gradient(1400px 1100px at 50% 55%, rgba(45, 212, 191, 0.1), transparent 68%),
-    radial-gradient(1200px 950px at 20% 92%, rgba(196, 181, 253, 0.14), transparent 65%),
-    radial-gradient(1200px 950px at 82% 95%, rgba(94, 234, 212, 0.15), transparent 65%);
-  animation: bg-drift 42s ease-in-out infinite alternate;
+    radial-gradient(1100px 700px at 50% -5%, rgba(240, 132, 74, 0.09), transparent 65%),
+    radial-gradient(900px 700px at 100% 100%, rgba(227, 201, 143, 0.05), transparent 65%);
 }
 
-@keyframes bg-drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(2%, -3%, 0) scale(1.06);
-  }
-  100% {
-    transform: translate3d(-3%, 2%, 0) scale(1);
-  }
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 a {
@@ -193,14 +181,18 @@ a {
 
 /* ── type primitives ─────────────────────────────────────────────────────── */
 
+/* Section labels: quiet sentence-case sans. Uppercase letter-spaced mono
+ * "eyebrows" were dropped in the 2026-12 redesign (taste-skill: skip eyebrows
+ * and uppercase mono labels) — hierarchy comes from size and weight instead. */
 .eyebrow {
   margin: 0;
-  font-family: var(--mono);
-  font-size: var(--fs-label);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  font-size: var(--fs-sm);
   color: var(--faint);
   font-weight: 600;
+}
+
+.eyebrow::first-letter {
+  text-transform: uppercase;
 }
 
 .num {
@@ -211,7 +203,7 @@ a {
 /* ── buttons ─────────────────────────────────────────────────────────────── */
 
 .btn {
-  background: linear-gradient(180deg, var(--accent), var(--accent-deep));
+  background: var(--accent);
   color: var(--accent-ink);
   border: 0;
   border-radius: var(--r-md);
@@ -220,11 +212,19 @@ a {
   font-size: var(--fs-sm);
   font-weight: 700;
   cursor: pointer;
-  transition: filter 0.15s;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-fast) ease;
+}
+
+/* Press feedback: the button gives a little under the finger, so a click
+ * reads as heard before anything else happens. */
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .btn:hover:not(:disabled) {
-  filter: brightness(1.07);
+  background-color: var(--accent-deep);
 }
 
 .btn:disabled {
@@ -242,7 +242,6 @@ a {
 .btn.ghost:hover:not(:disabled) {
   color: var(--text);
   border-color: var(--line-strong);
-  filter: none;
 }
 
 .btn.ghost.on {
@@ -259,7 +258,6 @@ a {
 .btn.ghost.danger:hover:not(:disabled) {
   color: var(--danger);
   border-color: var(--danger);
-  filter: none;
 }
 
 .btn.block {
@@ -272,13 +270,14 @@ a {
 
 .label {
   display: block;
-  font-family: var(--mono);
-  font-size: var(--fs-label);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--faint);
+  font-size: var(--fs-sm);
+  color: var(--muted);
   font-weight: 600;
   margin: 0 0 var(--s-2);
+}
+
+.label::first-letter {
+  text-transform: uppercase;
 }
 
 .input {
@@ -291,10 +290,13 @@ a {
   font: inherit;
   font-size: 14px;
   outline: none;
-  transition: border-color 0.15s;
+  transition:
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
 }
 
 .input:focus {
+  box-shadow: 0 0 0 3px var(--accent-wash);
   border-color: var(--accent);
   outline: none;
 }
@@ -306,7 +308,7 @@ a {
 /* ── panels & cards ──────────────────────────────────────────────────────── */
 
 .panel {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 40%), var(--surface);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   padding: var(--s-4) var(--s-5);
@@ -319,11 +321,8 @@ a {
   align-items: center;
   gap: 6px;
   flex: none;
-  font-family: var(--mono);
-  font-size: var(--fs-micro);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: var(--fs-tiny);
+  font-weight: 600;
   border-radius: var(--r-pill);
   padding: 3px 10px;
   border: 1px solid var(--line);
@@ -437,29 +436,13 @@ a {
   background-image: linear-gradient(var(--lift), var(--lift));
 }
 
-/* Elements that paint their own gradient stack the lift as a second layer —
-   setting `background-image` alone would drop the gradient. The primary
-   `.btn` is the dangerous one: it has no background-*color*, only the accent
-   gradient, so replacing the image left dark accent-ink text on the bare page. */
-.btn:hover:not(:disabled) {
-  background-image:
-    linear-gradient(var(--lift), var(--lift)),
-    linear-gradient(180deg, var(--accent), var(--accent-deep));
-}
-
+/* The primary `.btn` is a solid colour now (no gradient), so its hover is a
+   background-color change defined with the button above, not a lift layer. */
 .scan:hover {
-  background-image:
-    linear-gradient(var(--lift), var(--lift)),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 40%);
+  background-image: linear-gradient(var(--lift), var(--lift));
 }
 
 /* A pressed state one step brighter, so a click reads as a click. */
-.btn:active:not(:disabled) {
-  background-image:
-    linear-gradient(var(--lift-strong), var(--lift-strong)),
-    linear-gradient(180deg, var(--accent), var(--accent-deep));
-}
-
 .act:active:not(:disabled),
 .newcard:active,
 .ctab:active,
@@ -475,6 +458,24 @@ a {
   .listen,
   .ctab,
   .fpill {
-    transition: background-color 0.15s ease, background-image 0.15s ease;
+    transition: background-color var(--dur-fast) ease;
+  }
+
+  /* Small controls get the same give-under-the-finger press as `.btn`. */
+  .act,
+  .listen,
+  .chip,
+  .newcard,
+  .btn.ghost {
+    transition:
+      background-color var(--dur-fast) ease,
+      transform var(--dur-press) var(--ease-out);
+  }
+
+  .act:active:not(:disabled),
+  .listen:active,
+  .chip:active,
+  .newcard:active {
+    transform: scale(0.97);
   }
 }

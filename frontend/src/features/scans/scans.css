@@ -34,14 +34,14 @@
   align-items: flex-start;
   overflow: hidden;
   text-decoration: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 40%), var(--surface);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
   padding: var(--s-4) var(--s-5);
   transition:
-    border-color 0.16s,
-    transform 0.16s,
-    box-shadow 0.16s;
+    border-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
 }
 
 .scan:hover {
@@ -90,11 +90,11 @@
 }
 
 .scan.done::before {
-  background: linear-gradient(var(--ok), #10b981);
+  background: var(--ok);
 }
 
 .scan.running::before {
-  background: linear-gradient(var(--warn), #f59e0b);
+  background: var(--warn);
 }
 
 .scan.queued::before {
@@ -151,7 +151,7 @@
 }
 
 .scan-star {
-  color: var(--violet);
+  color: var(--secondary);
   font-size: var(--fs-tiny);
   flex: none;
 }
@@ -241,11 +241,8 @@
 }
 
 .seed .stag {
-  font-family: var(--mono);
-  font-size: var(--fs-micro);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: var(--fs-tiny);
+  font-weight: 600;
   color: var(--accent);
   border: 1px solid var(--accent-dim);
   border-radius: 6px;
@@ -285,4 +282,13 @@
   margin-top: var(--s-5);
   padding-top: var(--s-4);
   border-top: 1px solid var(--line);
+}
+
+/* The scans page heading is an h1 wearing `.eyebrow`. Eyebrows are now small
+   sentence-case labels, so the page's own title gets real size here instead. */
+.scanhead h1.eyebrow {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
 }

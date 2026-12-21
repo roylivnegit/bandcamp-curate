@@ -1,13 +1,11 @@
 /* Lifted off `--bg`. At the page's own near-black the bar read as nothing at
    all — there was no edge between the app's chrome and its content. This is
-   `--surface-2` with a faint accent wash over it and the stronger line below,
-   so the bar reads as a distinct surface without turning into a block of
-   colour above every page. */
+   a translucent warm `--surface` with the stronger line below, so the bar
+   reads as a distinct surface without turning into a block of colour above
+   every page. (The teal wash it used to carry went with the 2026-12 redesign.) */
 .apphead {
   border-bottom: 1px solid var(--line-strong);
-  background:
-    linear-gradient(rgba(94, 234, 212, 0.1), rgba(94, 234, 212, 0.04)),
-    rgba(31, 38, 55, 0.92);
+  background: rgba(27, 23, 20, 0.88);
   backdrop-filter: blur(10px);
   position: sticky;
   top: 0;
@@ -35,10 +33,9 @@
 }
 
 .brand-name {
-  font-family: var(--mono);
-  font-size: var(--fs-base);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: var(--fs-md);
+  font-weight: 750;
+  letter-spacing: -0.02em;
   color: var(--text);
   overflow: hidden;
   text-overflow: ellipsis;

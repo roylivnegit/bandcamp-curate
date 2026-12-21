@@ -202,8 +202,8 @@
 }
 
 .chip.sect.wishlist {
-  border-color: var(--violet);
-  color: var(--violet);
+  border-color: var(--secondary);
+  color: var(--secondary);
 }
 
 .chip.sect.liked {

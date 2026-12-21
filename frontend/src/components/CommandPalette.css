@@ -5,10 +5,12 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  background: rgba(4, 6, 10, 0.6);
+  background: rgba(10, 7, 5, 0.6);
   padding: var(--s-5);
   padding-top: 14vh;
-  animation: cmdk-fade 0.15s ease-out;
+  /* No open animation, on purpose: the palette is summoned from the keyboard,
+     often many times a session, and any fade makes it feel a beat behind the
+     keystroke (Emil Kowalski: never animate keyboard-initiated actions). */
 }
 
 .cmdk-panel {
@@ -77,13 +79,4 @@
   font-size: var(--fs-tiny);
   padding: 10px var(--s-2);
   margin: 0;
-}
-
-@keyframes cmdk-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }
